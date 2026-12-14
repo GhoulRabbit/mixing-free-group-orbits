@@ -1,0 +1,6 @@
+Kernel, reversal, energy and cut identities: 1440 cases.
+Absolute Gram bound: 360 families.
+Trials on paths and branching trees: 12393 terms, 261 rooted comparisons.
+Two-color obstruction: 1296 ordered pairs of maps.
+Unspaced two-point block: conditional return 0 with one table, 1/2 with fresh choices.
+Separated blocks: all four ordered answers occur exactly once.

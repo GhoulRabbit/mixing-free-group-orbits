@@ -1,0 +1,587 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\I}{\mathcal I}
+\newcommand{\R}{\mathcal R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\inv}[1]{\overline{#1}}
+\newcommand{\du}{d_{\mathrm u}}
+\newcommand{\Pin}{\mathcal P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\Delt}{\mathbin{\triangle}}
+\hypersetup{pdftitle={Mixing of all orders within the orbits of a free group action},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Mixing of all orders within the orbits\\of a free group action\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+Every free ergodic probability-preserving action of a free group admits a free action with exactly the same orbits which is mixing of all orders. This answers a question of Tucker-Drob. The new action can agree with the given one on any finite set of words outside a set of arbitrarily small measure. We also prove that every such orbit equivalence class is dense in the space of mixing actions for uniform convergence of correlations over the whole group. Our construction fixes an ergodic subforest of the original orbit trees. We choose it so that a prescribed long path is unlikely to stay in the forest. Permuting the ends of the other edges simulates independent sampling on finite trees. An estimate comparing two successive sampling rates transfers the resulting independence to a single action.
+
+\section{Keeping the orbits}
+
+Suppose that two transformations generate a free ergodic action. We would like to change very few edges of the orbit trees and make distant observations asymptotically independent. Even if we can arrange this along the powers of each transformation, what happens along paths that alternate the two directions? It will matter which edges of the trees we decide to keep.
+
+Let $G=\F_n$ be the free group of rank $1\le n\le\infty$, where $\infty$ denotes countable rank. We work on a standard atomless probability space $(X,\mu)$. Actions preserve probability, freeness is essential freeness, and we identify sets and maps modulo null sets. Write $\R_\alpha$ for the orbit relation of an action $\alpha$. Two actions are \emph{orbit equivalent} if there is a measure space isomorphism carrying the classes of one relation onto those of the other.
+
+For a list $\mathbf A=(A_1,\ldots,A_q)$ of measurable sets and $\mathbf g=(g_1,\ldots,g_q)\in G^q$ write
+\[
+     C_\alpha(\mathbf A;\mathbf g)=\mu\{x:\alpha(g_i)x\in A_i\ (1\le i\le q)\}.
+\]
+An action is \emph{mixing through order $r$} if for each $2\le q\le r$ and each $\mathbf A$,
+\begin{equation}\label{mix}
+ C_\alpha(\mathbf A;\mathbf g)\ \longrightarrow\ \prod_{i=1}^q\mu(A_i)
+ \quad\text{as all }g_i g_j^{-1}\to\infty\quad(i\ne j).
+\end{equation}
+Escape to infinity means leaving every finite set. Order two gives mixing. We allow $r=\infty$, in which case \eqref{mix} is required at every finite order.
+
+\begin{theorem}\label{main}
+Let $\alpha$ be a free ergodic action of $G$. Given a finite $F\subset G$ and $\varepsilon>0$, there is a free action $\beta$, mixing of all orders, such that
+\[
+         \R_\beta=\R_\alpha,\qquad
+     \mu\{x:\beta(g)x=\alpha(g)x\text{ for every }g\in F\}>1-\varepsilon .
+\]
+For $n\ge2$ the choice of $\beta$ can be made Borel in $\alpha$.
+\end{theorem}
+
+The orbit equality holds on the original space. In particular the actions in the conclusion are dense among the free actions generating the given ergodic relation, for pointwise convergence in the uniform metric $\du(U,V)=\mu\{x:Ux\ne Vx\}$.
+
+Miller and Tserunyan \cite[Theorem 1.3]{mt} obtained ergodic generators for ergodic treeable relations of integer or infinite cost. They asked whether every nonidentity element could act ergodically. Wróbel \cite[Theorem 1.1]{wrobel} showed that the restriction to every infinite subgroup can be made weakly mixing simultaneously. Tucker-Drob asked whether the whole action can be taken mixing \cite[Question 1.2]{wrobel}. Theorem~\ref{main} gives an affirmative answer, even with the higher correlations in \eqref{mix}. Applying it to the generators of \cite{mt} gives the following consequence.
+
+\begin{corollary}\label{treeable}
+Every ergodic treeable probability-measure-preserving countable equivalence relation of cost $n\in\N_{\ge1}\cup\{\infty\}$ on a standard atomless probability space is generated by a free action of $\F_n$ mixing of all orders.
+\end{corollary}
+
+There is a second approximation problem. Given a mixing action $\tau$, can we approximate all its two-point correlations by actions in a \emph{prescribed} orbit equivalence class? Bowen \cite[Theorem 1.1]{bowen} proved weak density of every free orbit equivalence class in the space of actions of $G$. This allows control of finitely many words at a time. Requiring uniformity over the group gives the topology of Tikhonov on mixing actions \cite[Lemma 1]{tik}.
+
+\begin{theorem}\label{density}
+Let $\alpha$ be free and ergodic and let $\tau$ be mixing through order $r$, where $2\le r\le\infty$. There are free actions $\beta_h$ orbit equivalent to $\alpha$, mixing of all orders, such that for every finite $q\le r$ and every $\mathbf A$ of length $q$,
+\begin{equation}\label{strong}
+  \sup_{\mathbf g\in G^q}
+   |C_{\beta_h}(\mathbf A;\mathbf g)-C_\tau(\mathbf A;\mathbf g)|
+           \longrightarrow0 .
+\end{equation}
+If $\tau=\alpha$ we can at the same time require $\R_{\beta_h}=\R_\alpha$ and
+$\du(\beta_h(g),\alpha(g))\to0$ for each $g\in G$.
+\end{theorem}
+
+In particular every free ergodic orbit equivalence class meets the space of mixing actions in a dense set for Tikhonov's topology. For $n\ge2$, the Borel assertion of Theorem~\ref{main} also gives a reduction of orbit equivalence on free ergodic actions to orbit equivalence on actions mixing of all orders. The reduction leaves the equivalence relation on $X$ itself unchanged.
+
+\subsection{Why let the fixed edges branch?}
+
+Wróbel keeps the lines of one mixing generator and slides the other edges along them. For our purpose, keeping every edge of a generator $a$ would leave all the words $a^k$ untouched. Even a line that uses both positive labels $a,b$ can obstruct mixing.
+
+Indeed, suppose every vertex has one positive line edge going out and one coming in. Color it first by the outgoing line label and second by the incoming line label. The move $a$ takes the first color to the same second color. If the first color is $a$, the move follows the line. If it is $b$, the move uses the edge off the line and arrives where the incoming line label is $b$. The move $b^{-1}$ takes the second color back to the same first color. Thus $b^{-1}a$ preserves the first color, no matter where we attach the remaining edges. If both colors occur with positive probability this rules out mixing.
+
+We instead leave a branching forest in place. At rare, well-separated vertices we free two incident edges, in every possible pair of directions. Any two moves are then simultaneously available for sliding on a set of positive measure. This overlap is what makes a product of local averages forget its input. We arrange also that a prescribed reduced path of length $k$ stays entirely in the forest with probability tending to zero uniformly over the path. The forest itself generates an ergodic relation.
+
+\subsection{How the construction works}
+
+On a finite tree, replace some of the moves outside the forest by independent samples. The overlap and path estimates give a quantitative loss of dependence for this Markov process. We then simulate the process on finitely many trees at once by a single choice of measure-preserving permutations inside the forest components. In particular, two branches using the same generator must be allowed to sample independently.
+
+Finally we pass to a limit. A change on a set of measure $p$ is cheap on paths of length $o(1/p)$, and the averaging estimate works on paths much longer than $1/p$. At the intervening scale there are only a few sampling trials, typically far apart. We use the preceding simulation to show that each such trial has little effect on the statistics. For Theorem~\ref{density}, the first scale presents a separate problem. Even when only two observations are prescribed, several trials introduce correlations of higher order. Averaging over the trial positions will eliminate these extra observations using just two-point mixing.
+
+We first prove the results for $n\ge2$. The last proof treats rank one.
+
+\section{Choosing which edges to keep}\label{sec:lines}
+
+Let $\cS$ be the signed generators, with $\inv s=s^{-1}$, and write $T_s=\alpha(s)$. On each orbit join $x$ to $T_s x$ with the label $s$ from $x$ and $\inv s$ in the opposite direction. The result is a tree. We always work on invariant conull sets where the stated properties of the orbits hold. A subforest is specified by measurable sets $P_s$ of vertices at which we keep, or \emph{pin}, the move $s$, with $T_s P_s=P_{\inv s}$. Put
+\[
+      D_s=X\setminus P_s,\qquad d_s=\mu(D_s)=d_{\inv s}.
+\]
+Write $\Pin$ for the equivalence relation generated by the pinned edges. We call the forest ergodic if every measurable union of its components has measure zero or one.
+
+\begin{proposition}\label{label}
+Every free ergodic action of $G$ with $n\ge2$ has an ergodic subforest with the following properties.
+\begin{enumerate}
+\item For some $\kappa>0$ we have $\mu(D_s\cap D_t)\ge\kappa$ for all $s,t\in\cS$.
+\item The supremum $\eta_k$, over all reduced words of length $k$, of the probability that every move from a random starting point is pinned tends to zero as $k\to\infty$.
+\item In countable rank $\mu(P_s)\to0$ as $s$ leaves finite subsets of $\cS$.
+\end{enumerate}
+\end{proposition}
+
+We will obtain all three properties densely in a space of forests. The main constraint is ergodicity. It helps that ergodicity can be restored by adding very few edges to an aperiodic forest.
+
+\subsection{Restoring ergodicity}
+
+Call the first two positive generators $a,b$, and let $J=\{a,\inv a,b,\inv b\}$.
+
+\begin{lemma}\label{thin}
+Suppose the pinned edges with labels in $J$ have degree at least two at almost every vertex. For any $\rho>0$ there are sets $B_s$, one for each positive generator, with $\sum_s\mu(B_s)<\rho$, such that adjoining the edges $T_s|B_s$ makes the forest ergodic.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the orthogonal projection onto $\Pin$-invariant functions in real $L^2(X)$. For each $N$ we can partition almost every orbit measurably into finite pieces of size at least $N$ and uniformly bounded diameter inside the pinned $J$-forest. In fact its components are infinite trees of bounded degree. Choose centers at mutual distance greater than $2N$, maximal with this property. To do this measurably, color vertices by the first cell in a sequence of separating finite partitions that distinguishes a vertex from all its neighbors at distance at most $2N$, including the partition index in the color. Greedily take all still available vertices of each successive color. Assign each point to a closest center, breaking ties by a fixed Borel order. Each piece contains the radius-$N$ ball about its center and lies in its radius-$2N$ ball.
+
+Averaging over these pieces defines an orthogonal projection $A_N$. Indeed, the position maps on pieces of a fixed shape are restrictions of measure-preserving words. One may split the centers according to the finite list of words leading to their assigned points, so integration over a piece uses counting measure at each center. In particular $PA_N=P$.
+
+Fix a bounded function $h$, a positive generator with transformation $V$, and $0<p<1$. We claim that
+\[
+ P(h-h\circ V^{-1})
+ \quad\text{is approximated arbitrarily well by}\quad
+ p^{-1}P\big(h\one_C-(h\one_C)\circ V^{-1}\big),\qquad \mu(C)<2p .
+\]
+Choose each cell of a refining, point-separating finite partition independently with probability $p$, let $C_m$ be their union at refinement $m$, and put $u_m=(\one_{C_m}-p)h$. For $W$ the identity or $V^{-1}$,
+\[
+  \limsup_m \E\norm{P(u_m\circ W)}_2^2
+  \le \limsup_m \E\norm{A_N(u_m\circ W)}_2^2
+  \le \frac{p(1-p)}{N}\norm h_\infty^2 .
+\]
+For a fixed piece the images under $W$ of distinct points eventually lie in distinct cells, so the cross terms have zero expectation in the limit. Bounded convergence justifies integration. Let $N$ tend to infinity. Since $\E\mu(C_m)=p$, some choice gives both the desired accuracy and the measure bound.
+
+Schedule each pair of a positive generator and a member of a countable dense family of bounded functions in $L^2$ infinitely often. Make the errors tend to zero and the sum of all $2p$ less than $\rho$. Take $B_s$ to be the union of the sets chosen for $s$. A function invariant under the enlarged forest is in the range of $P$ and is orthogonal to every approximant, by change of variables on $C$. It is therefore orthogonal to every $h-h\circ V^{-1}$. It is invariant under all the original transformations, hence constant.
+\end{proof}
+
+\subsection{Sparse changes of the forest}
+
+A configuration consists of a set of centers at pairwise distance greater than two in the original $J$-trees, with an unordered pair of distinct letters of $J$ assigned to each center. Delete the two indicated incident edges there, retaining all other $J$-edges. Every vertex has remaining $J$-degree at least two. Encode this configuration by a function $z$ with seven values, including a blank for noncenters. For each positive letter $s$ outside $J$ also choose its pinned domain $P_s$, requiring $\mu(P_s)\to0$ in infinite rank. Give this space the metric
+\[
+                \mu\{z\ne z'\}+
+         \sup_{s\text{ positive},\,s\notin J}\mu(P_s\Delt P'_s),
+\]
+where an empty supremum is zero. It is complete and separable. The separation condition is closed in measure, and the last term is the metric on sequences of sets tending to the empty set in the measure algebra. The maps to all the signed domains are uniformly Lipschitz, with constant two. For instance, changing a center can affect the availability of a given move only at its source or its target.
+
+Ergodicity is a dense $G_\delta$ condition. For density use Lemma~\ref{thin}. Whenever an added $J$-edge was deleted at a center, erase that center, restoring both its edges. The measure of erased centers is at most twice the total measure in the lemma. For the other letters just enlarge the pinned domains. Adding more edges preserves ergodicity. To see the $G_\delta$ assertion, the orthogonal complement of the invariant functions is the closed span of
+\begin{equation}\label{span}
+    h\one_{P_s}-(h\one_{P_s})\circ T_s^{-1}
+\end{equation}
+for positive $s$ and $h$ in a countable dense family of bounded functions. This follows by testing on the domains of the partial maps. Approximation of every member of a countable dense family of mean-zero functions to each positive rational accuracy by finite rational combinations in \eqref{span} is a countable intersection of open conditions.
+
+\begin{proof}[Proof of Proposition~\ref{label}]
+The condition $\inf_{s,t}\mu(D_s\cap D_t)>0$ is open. For each $\delta>0$ the condition $\eta_k<\delta$ for some $k$ is also open. For fixed $k$ the change of the probability for any one word is at most $2k$ times the configuration distance, by a union bound along the original action.
+
+We show that these two conditions can be imposed together in any neighborhood. First imagine independent marks on the vertices of an orbit, present with small probability $p$, and give each marked vertex an independent uniform pair in $J$. A mark is selected if no other mark is within $J$-distance two. At each selected vertex install a new center with its specified pair, first erasing any old centers at $J$-distance at most two from it. For all letters outside $J$ unpin every edge incident to a selected vertex. These changes preserve the separation rule. If the marked set has measure $u$, the distance of the change is at most $17u+2u$, since a radius-two $J$-ball has $17$ vertices.
+
+A specified pair is installed at a vertex with probability $\theta=p(1-p)^{16}/6$. At a vertex receiving that pair, both indicated letters and \emph{all} letters outside $J$ are unpinned. Thus positive measure for each of the six installations guarantees the overlap bound, even for infinite rank.
+
+A reduced path has distinct vertices. Among the $k$ starting vertices of its successive steps we can find at least $k/b_4$ with disjoint radius-two $J$-balls, where $b_4$ is the size of a radius-four $J$-ball. Greedily choosing one vertex excludes at most $b_4$ others including itself. At each chosen vertex some pair, fixed by the letter of that step, would unpin the step if installed. These installations are independent. The probability that the path avoids all of them is at most $(1-\theta)^{k/b_4}$. Choose $k$ so this is less than $\delta/2$.
+
+Only finitely many word tests are needed. A word containing a letter with original pinned measure less than $\delta/2$ outside $J$ already has pinned probability at most $\delta/2$ after the change. All remaining words of length $k$ use a finite alphabet.
+
+To realize the estimates measurably, assign the random marks and pairs independently to cells of refining finite partitions separating points. For any fixed list of distinct group elements the corresponding translates of a random point eventually occupy distinct cells almost surely, by freeness. Thus the expected measures of the finite pattern events converge to their independent values. The same argument with two independent starting points gives convergence of the second moments to the squares of those values, since the two orbits are almost surely disjoint. Apply this to the marked proportion, each pair installation, and avoidance of the designated installations on each of the finitely many paths. We obtain a realization with marked proportion less than $2p$, all six installations of positive measure and every required pinned probability less than $\delta$. The choice of $p$ was arbitrarily small.
+
+Baire's theorem now gives a dense set of ergodic configurations satisfying overlap and the path conditions for $\delta=1/m$, $m\ge1$. With $\eta_0=1$, the sequence $\eta_k$ is nonincreasing, which proves the proposition.
+\end{proof}
+
+\subsection{Slides inside the forest}\label{sec:label}
+
+Fix a forest as in Proposition~\ref{label}. A \emph{completion} is a free action generating the original relation with all pinned moves unchanged. The original action is one completion. For the transformations $T_s$ of a completion the other edges give bijections
+\[
+                       L_s=T_s|D_s:D_s\longrightarrow D_{\inv s}.
+\]
+For each positive $s$ let $\phi_s$ be a measure-preserving automorphism of $D_{\inv s}$ taking points to points in the same $\Pin$-class. A \emph{slide} replaces $L_s$ by $\phi_s L_s$, with the inverse change for $\inv s$.
+
+Slides on all letters simultaneously give another completion. Contract each forest component in an orbit tree to one vertex. The resulting graph is a tree with each original unpinned edge appearing once. Indeed a loop, parallel edges or a cycle would give a finite cycle before contraction. A slide keeps this entire tree, changing only points of attachment. Expanding the vertices back to their original trees preserves connectivity and acyclicity, even for infinite components.
+
+The same conclusion holds at a limit of slides if the successive uniform distances are summable for each generator separately. The maps and their inverses then stabilize almost everywhere by the first Borel--Cantelli lemma and bi-invariance of $\du$. The limits preserve measure by bounded convergence and are inverse to one another by stabilization. Each unpinned edge still has a target in its original target component. Discarding the saturation under the original action of the exceptional null set, we see that the contracted tree has been preserved.
+
+
+\section{A Markov process on a labeled tree}\label{sec:forget}
+
+Fix a completion $T$ and numbers $0\le p_s=p_{\inv s}\le1$. For $D$ of positive measure write $m_D(f)=\mu(D)^{-1}\int_D f\,\dd\mu$. Define
+\begin{equation}\label{kernel}
+      K_s f(x)=
+ \begin{cases}
+      f(T_s x),&x\notin D_s,\\
+      (1-p_s)f(T_s x)+p_s m_{D_{\inv s}}(f),&x\in D_s .
+ \end{cases}
+\end{equation}
+The operators preserve constants and integrals and satisfy $K_s^*=K_{\inv s}$, by a change of variables on the two domains. In particular they are contractions on $L^2$ and $L^\infty$.
+
+A finite labeled tree has inverse labels on the two directions of each edge and distinct outgoing labels at each vertex. Give a root law $\mu$ and generate the states of the children independently conditional on the state of their parent, according to the indicated kernels. The joint law is independent of the root, by the adjoint identity along each edge. We allow the kernels to vary by edge as long as these identities hold. A test places finitely many real functions of absolute value at most one at specified vertices and takes the expectation of their product. We refer to these occurrences as marks, allowing several at the same vertex. In the deterministic case $p_s=0$ the test just evaluates the functions along an orbit of $T$.
+
+We need a uniform estimate even for a long word in which no letter occurs often. Ergodicity of the individual moves would give no such estimate.
+
+\begin{proposition}\label{forget}
+Take any reduced sequence of letters $s_1,\ldots,s_l$ with probabilities at least $p>0$ and any $f$ of integral zero with $|f|\le1$. For $1\le k\le l$ we have
+\begin{equation}\label{bound}
+ \norm{K_{s_l}\cdots K_{s_1} f}_2
+  \le \frac{1+2\sqrt{k/\kappa}}{\sqrt{p\lfloor l/k\rfloor}}+2\sqrt{\eta_k}.
+\end{equation}
+Consequently the left side tends to zero uniformly in the completion and the letters as $pl\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Set $f_0=f$, $f_j=K_{s_j}f_{j-1}$ and write
+\[
+ c_j=m_{D_{\inv{s_j}}}(f_{j-1}),\qquad
+ e_j=\norm{\one_{D_{\inv{s_j}}}(f_{j-1}-c_j)}_2 .
+\]
+On $D_{s_j}$, the deviation of $f_j$ from $c_j$ is transported from the other domain and multiplied by $1-p_{s_j}$. On the complement the operator is deterministic. Thus
+\begin{equation}\label{energy}
+ \norm{f_{j-1}}_2^2-\norm{f_j}_2^2=p_{s_j}(2-p_{s_j})e_j^2,\qquad
+                         p\sum_{j=1}^l e_j^2\le 1 .
+\end{equation}
+On $D_{s_j}\cap D_{\inv{s_{j+1}}}$ the same function $f_j$ is close to both successive constants, giving
+\[
+                     \sqrt\kappa\,|c_{j+1}-c_j|\le e_j+e_{j+1}.
+\]
+Among $\lfloor l/k\rfloor$ consecutive disjoint blocks of length $k$ take one, ending at $b$, for which
+\[
+ E=\sum_{j=b-k+1}^b e_j^2\le\frac{1}{p\lfloor l/k\rfloor}.
+\]
+For every $j$ in the block, $|c_j-c_b|\le2\sqrt{kE/\kappa}$ by Cauchy--Schwarz.
+
+To control $f_b(x)$, trace the moves $s_b,s_{b-1},\ldots,s_{b-k+1}$ until the first move that is unpinned. If this occurs at index $j$, the previous pinned steps take $x$ to a point $y\in D_{s_j}$ and $f_b(x)=f_j(y)$. On this part of the partition the integral of $|f_b-c_j|^2$ is at most $e_j^2$, since the transport to $y$ is measure preserving. The exceptional part has measure at most $\eta_k$ by Proposition~\ref{label}, and there $|f_b-c_b|\le2$. The triangle inequality now gives
+\[
+ \norm{f_l}_2\le\norm{f_b}_2\le\norm{f_b-c_b}_2
+            \le\sqrt E+2\sqrt{kE/\kappa}+2\sqrt{\eta_k}.
+\]
+Here $f_b$ is centered. First choose $k$ large, then let $pl$ grow.
+\end{proof}
+
+\begin{corollary}\label{split}
+Consider two tested subtrees joined by a path of length $l$ with no internal marks or branches. If the path uses kernels as above with $pl\to\infty$, the test differs from the product of the two separate tests by $o(1)$, uniformly in the subtrees and their kernels.
+\end{corollary}
+
+\begin{proof}
+Integrate the subtrees conditionally on their endpoints. This leaves two functions $u,v$ of absolute value at most one and an expression $\int uK v\,\dd\mu$ with $K$ the path product. Apply Proposition~\ref{forget} to $(v-\int v\,\dd\mu)/2$ and use Cauchy--Schwarz.
+\end{proof}
+
+\section{Simulating a tree by a single choice of slides}\label{sec:sim}
+
+In \eqref{kernel} a fresh choice may be made at each step. In an action a single map must serve at every occurrence of the same generator, and a traversal in the opposite direction must use its inverse. We resolve both constraints by averaging on finite subsets of the forest components. Each such subset will be too widely spaced for the exploration of a test tree to query its random permutation twice.
+
+\begin{lemma}\label{blocks}
+Let $D\subset X$ have positive measure, $I\subset\cS$ be finite and symmetric and $M$ be a positive integer. There are measurable partitions of $D$ into finite blocks contained in $\Pin$-classes with the following properties.
+\begin{enumerate}
+\item Distinct points of a block cannot be joined by a pinned path of length at most $M$ using letters of $I$.
+\item The operators of averaging over the blocks converge strongly on $L^2(D)$ to $f\mapsto m_D(f)$.
+\end{enumerate}
+In each partition the blocks have equal cardinality and can be measurably enumerated, with the maps between corresponding positions preserving measure.
+\end{lemma}
+
+\begin{proof}
+We first record a matching observation. If $A,B$ have equal measure, they can be matched by a measure-preserving bijection in $\Pin$, even if each $x\in A$ is forbidden a measurable finite list of partners. Enumerate the partial words of pinned moves and use each wherever both endpoints are still available and the match is allowed. If the two remainders have positive measure, almost every $\Pin$-class meets the target remainder infinitely often. Indeed, divide it into countably many sets of positive measure, each with conull saturation by ergodicity. A remaining source would therefore have an allowed match missed by the enumeration. This proves the observation modulo null sets.
+
+Partition $D$ into $N$ equal pieces. Use the first as a base and match it in turn to each other piece, forbidding the radius-$M$ pinned $I$-neighborhoods of all points already assigned to the same base point, including that point itself. A block contains one point in each piece. A function constant on the pieces has exactly its global mean on every block.
+
+Take a sequence of refining equal-measure partitions of $D$ generating its measure algebra, for instance the dyadic partitions in interval coordinates. Piecewise constant functions from these partitions are dense in $L^2(D)$. All the block averages are contractions, by the enumeration and Jensen's inequality. The assertion follows.
+\end{proof}
+
+
+Here is why the spacing matters. Suppose a block for $a$ consists of two vertices $y,y'$ joined by a pinned $b$-edge from $y$ to $y'$. Start at the source $x$ of the original $a$-edge to $y$, use a uniform permutation of the block and condition on arriving at $y$. Follow $b$, then $\inv a$. With the same permutation, the inverse step from $y'$ must lead to the other source. With a fresh permutation it leads to $x$ half the time. The path $a,b,\inv a$ is reduced. The spacing in Lemma~\ref{blocks} rules out precisely this reuse of a block.
+
+\begin{lemma}[Finite simulation]\label{sim}
+Fix a finite symmetric alphabet, a completion $T$, probabilities $p_s=p_{\inv s}$ on this alphabet and finitely many tests on finite labeled trees over it. Given $\tau>0$, there is a completion $T'$ obtained by slides on these letters alone, such that each deterministic test for $T'$ is within $\tau$ of its value for \eqref{kernel} and
+\[
+                         \du(T'_s,T_s)\le p_s d_s+\tau
+\]
+for each letter of the alphabet.
+\end{lemma}
+
+\begin{proof}
+Take $M$ larger than every test diameter. For each positive letter $s$ use Lemma~\ref{blocks} on $D_{\inv s}$ with the test alphabet as $I$. The proposed slide at a block is the identity with probability $1-p_s$ and a uniform permutation with probability $p_s$. This rule includes one-point blocks.
+
+\smallskip
+\noindent\emph{Fresh choices.}
+First, each time we cross an unpinned edge, draw a new permutation by this rule. In the positive direction, first apply $L_s$ and then the permutation of the block containing $L_s x$. In the negative direction, at $x\in D_{\inv s}$ first apply the inverse permutation of its block, then $L_s^{-1}$. If $Q$ denotes averaging on the blocks of $D_{\inv s}$, the positive transition on $D_s$ sends $f$ to
+\[
+                     ((1-p_s)f+p_s Qf)\circ L_s .
+\]
+The negative transition on $D_{\inv s}$ sends $f$ to $(1-p_s) f\circ L_s^{-1}+p_s Q(f\circ L_s^{-1})$. On the pinned sets both transitions are unchanged. These operators are adjoints and preserve the marginal law $\mu$. They converge strongly in $L^2$ to \eqref{kernel} in the two respective directions. This follows from Lemma~\ref{blocks} and change of variables by $L_s$. Thus the fresh-choice test values converge to the required ones. To see this for a tree, integrate from the leaves. Each step applies a contraction and multiplies bounded functions, and products of convergent $L^2$ sequences bounded by one converge in $L^2$.
+
+\smallskip
+\noindent\emph{Why there is no repeated query.}
+Fix the block partitions. A query specifies a positive letter and a block in its target domain. Explore a tree from the root, one edge at a time, always adding a new vertex. Up to a hypothetical first repetition, every finite list of answers extends to a choice of permutations on all blocks, by using the identity elsewhere. We may reason pointwise on each good orbit. For any such choice our tree so far embeds in the completed orbit tree, since outgoing labels are distinct and the latter tree is free. Each visited forest component meets the explored tree in a connected subtree, by uniqueness of paths in a tree.
+
+A positive unpinned step must enter an unvisited component. Indeed any extension of the old answers embeds the enlarged tree and this step goes to a different component. The visited components and the already used edges between them form a subtree of the contracted tree. Reentering one of these components would violate the tree property or repeat the very same edge, forbidden by distinct labels. The queried block lies in the new component, and so is fresh.
+
+For a negative step the query is in the current component. A previous query of the same letter and block would already have used an incident edge labeled $\inv s$ at a vertex of this component in the block. For a positive arrival this vertex is the \emph{permuted} endpoint, still in that block. For a negative departure it is the starting point. The path between the two vertices in the explored tree lies in the component, is pinned throughout, uses only test letters and has length at most $M$. The spacing forces them to coincide. The signed label there would be used twice. This rules out a first repetition in either direction. The pointwise argument takes place on a conull union of original orbits, fixed before any choices are made.
+
+\smallskip
+\noindent\emph{A measurable table.}
+It remains to choose actual measurable slides. The index of a block can be its first point in the enumeration of Lemma~\ref{blocks}. For each positive letter use a sequence of refining finite partitions of the index space that separate indices and distinguish block sizes. At any one refinement draw just one independent random choice, including the decision whether to permute, for each atom and letter. Use it at every block in that atom, in the given enumeration. This defines measurable slides since block positions are matched by measure-preserving maps.
+
+For a random root and the fresh choices, all queried indices for the same letter are distinct. Thus the probability of some pair sharing a partition atom tends to zero by dominated convergence. Up to such a collision, the random table and fresh choices can be coupled exactly, by revealing the table only at first visits. The same holds for two experiments with independent roots, using one common table. Almost surely the roots are in different original orbits, since the classes are countable and $\mu$ is atomless. Hence indices cannot repeat across these two trees either.
+
+It follows that the expectation over tables of the integrated deterministic test tends to its fresh-choice value, and its second moment tends to the square of that value. The same argument with one edge and the indicator that a permutation was requested on an unpinned step gives concentration of the measure of these requests at $p_s d_s$. The actual distance is bounded by this measure, and is the same for the inverse. Choose the blocks first to approximate all the desired kernel tests within $\tau/2$, then the refinement so that some table satisfies all remaining bounds simultaneously.
+\end{proof}
+
+\section{Passing from one scale to the next}\label{sec:transition}
+
+Choose finite symmetric alphabets $\cS_j$, $j\ge1$, increasing to $\cS$ and containing $J$. They can all coincide in finite rank. Set
+\[
+ p_j=2^{-j^2},\qquad
+ L_j=\left\lceil(p_jp_{j+1})^{-1/2}\right\rceil.
+\]
+Thus
+\begin{equation}\label{scales}
+ L_jp_j\longrightarrow\infty,\qquad
+ L_j\sum_{i>j}p_i\longrightarrow0.
+\end{equation}
+
+Choose a starting index $h\ge1$ and a completion $T^{(h)}$. Fix an enumeration of a countable family of sets dense in the measure algebra. List $j$ of our test functions consists of the constant one, the first $j$ indicators from this family, and the indicators of $D_s$ and $P_s$ for $s\in\cS_j$.
+
+At stage $j>h$ form kernels $K^{(j)}$ from $T^{(j-1)}$ by \eqref{kernel} with probability $p_j$ on $\cS_{j-1}$ and probability one on $\cS_j\setminus\cS_{j-1}$. The latter rule handles escape through new letters even on very short paths.
+
+For the deterministic action $T^{(j)}$, apply Lemma~\ref{sim} with tolerance $p_j$ to all trees with labels in $\cS_j$, at most $L_{j+1}$ edges, and at most $j$ marks from list $j$. There are only finitely many up to isomorphism. Write $P_j(H)$ for the deterministic test on a marked tree $H$ and $Q_j(H)$ for the kernel test. We have
+\begin{align}
+ |P_j(H)-Q_j(H)|&\le p_j \quad\text{on this family},\label{accurate}\\
+ \du(T_s^{(j)},T_s^{(j-1)})&\le 2p_j \quad(s\in\cS_{j-1}).\label{close}
+\end{align}
+Letters not yet introduced stay unchanged. The slides converge to a completion $\beta$ by Section~\ref{sec:label}. Its test $P_\infty$ satisfies
+\begin{equation}\label{tail}
+          |P_\infty(H)-P_j(H)|\le 4\,l\sum_{i>j}p_i
+\end{equation}
+for any tree with $l$ edges over $\cS_j$. Indeed, explore the two deterministic trees from the same root. The measure of a first discrepancy across any specified edge is bounded by the distance of the corresponding transformations, because the parent in the first tree has law $\mu$. A discrepancy costs at most two in the product.
+
+If $l\le L_j$ and $lp_j\to\infty$, the kernels at stage $j$ will separate distant parts of a tree. If $l$ is just above $L_{j-1}$, however, the previous stage has a much better averaging estimate. The next lemma lets us use it. A short proof based only on the total measure of the changes would leave a gap when $lp_j$ stays away from both zero and infinity.
+
+\begin{lemma}[Transition]\label{transition}
+Fix $r\ge1$ and $C<\infty$. Take $j\ge h+2$. Let $H$ range over trees with at most $r$ marks from list $j-1$, spanned by their marked vertices, with labels in $\cS_{j-1}$ and $l$ edges, where $l\le L_j$ and $lp_j\le C$. Then, uniformly over these trees,
+\[
+                             Q_j(H)-Q_{j-1}(H)\longrightarrow0 \qquad(j\to\infty).
+\]
+The convergence is uniform also in $h$, the starting action and the forest for common bounds $\kappa$ and $\eta_k$ in Proposition~\ref{label}.
+\end{lemma}
+
+\begin{proof}
+On an old letter write $U_s f=f\circ T_s^{(j-1)}$ and let $B_s$ be the full averaging kernel, obtained by setting $p_s=1$ in \eqref{kernel}. It is independent of the completion since only the pinned moves are deterministic. Then
+\[
+                         K_s^{(j)}=(1-p_j)U_s+p_j B_s .
+\]
+Independently put a trial on each edge with probability $p_j$. On trial edges use $B_s$ and elsewhere use $U_s$. Averaging over the trial set gives $Q_j(H)$. The expected number of trials is at most $C$.
+
+\smallskip
+\noindent\emph{Replacing the background kernels.}
+For a fixed set of at most $m$ trials, replace all nontrial kernels by $K^{(j-1)}$. We claim this changes the test by $o(1)$ for fixed $m$, uniformly even in the trial positions. Orient the tree from a root. On each trial expand
+\begin{equation}\label{expand}
+  B_s f=\one_{D_s^c} U_s f
+       +\frac{\one_{D_s}}{d_s}\int_{D_{\inv s}} f\,\dd\mu .
+\end{equation}
+The first term is also $\one_{D_s^c}K_s^{(j-1)} f$ because the pinned moves agree. In the second term the edge is cut, the two endpoints acquire the marks $\one_{D_s}$ and $\one_{D_{\inv s}}$, and a factor $1/d_s$ is taken out. In the first term put the single mark $\one_{D_s^c}$ at the parent.
+
+Each of at most $2^m$ resulting terms, apart from its coefficient, is a product of tests on the components of a forest. A cut gives a fresh root with law $\mu$ on the child side, which explains the product. The components have at most $L_j$ edges each, with at most $r+2m$ marks in all. For sufficiently large $j$, \eqref{accurate} at stage $j-1$ applies to all of them, whether or not they are spanned by the marks. Since $d_s\ge\kappa$, the error is bounded by
+\[
+                         2^m \kappa^{-m}(m+1)p_{j-1}.
+\]
+
+\smallskip
+\noindent\emph{Removing isolated trials.}
+The special vertices are the marked vertices and the vertices of degree at least three. Apart from a single-vertex tree, there are at most $2r-2$ special vertices. The paths between consecutive special vertices cover the edges in at most $2r-3$ segments, since all leaves are marked. In particular the number of edges within distance $R$ of any point is $O_r(R+1)$.
+
+Let $R=L_{j-1}$. By \eqref{scales}, $p_{j-1}R\to\infty$ and $p_jR\to0$. The chance of a trial within distance $2R$ of a special vertex is $O_r(p_j(R+1))$. The chance of two distinct trials within distance $2R$ of one another is $O_r(lp_j^2(R+1))$. Both bounds tend to zero.
+
+On the complementary event every trial has a stretch of $R$ nontrial edges on either side, free of branches and marks. Change the trials one at a time from $B_s$ to $K_s^{(j-1)}$. For a single change the difference has the form
+\[
+                  \int u\,(B_s-K_s^{(j-1)})v\,\dd\mu .
+\]
+Here $u,v$ are the two conditional subtree functions at the ends of the edge. On the side of $v$ the first $R$ edges carry the previous kernels, with probabilities at least $p_{j-1}$. By Proposition~\ref{forget}, $v$ differs from its mean in $L^2$ by $o(1)$, uniformly in the remaining trials. The operators agree on constants and are contractions, so the difference is $o(1)$. With at most $m$ trials this proves the desired estimate on the good event. The probability of more than $m$ trials is at most $C/m$. All unexpanded tests have absolute value at most one. Let $j$ tend to infinity and then $m$ tend to infinity.
+\end{proof}
+
+\section{Mixing and the first scale}\label{sec:lim}
+
+Given $q\ge2$ group elements as in \eqref{mix}, take the finite hull $H$ of their vertices in the Cayley tree with edges $g\to sg$. Mark them by the corresponding functions. Right translation preserves both the labels and the deterministic integral, so the test on this tree is exactly the joint moment in question. Let $l$ be the number of edges and take the least $j>h$ with all the labels in $\cS_j$ and $l\le L_j$.
+
+We give the argument so it also applies to a sequence of constructions in which $h$ tends to infinity. In this case assume the forests have common bounds $\kappa,\eta_k$ in Proposition~\ref{label}, with the decay of the pinned measures in part 3 uniform over the sequence. Always use the same alphabets and dense family.
+
+\begin{lemma}\label{reduction}
+For fixed $h$ the limiting action is mixing of all orders. For varying $h\to\infty$, factorization along all pairwise escaping tuples of at most $r$ marks from the fixed dense family follows if it holds for the first kernel tests $Q_{h+1}$ in the following case:
+\begin{equation}\label{first}
+      \text{all labels in }\cS_h,\qquad l\le L_{h+1},\qquad
+      p_{h+1}l\ \text{bounded}.
+\end{equation}
+Here and below the functions at the marks are fixed along each sequence of tuples.
+\end{lemma}
+
+\begin{proof}
+In both cases $j\to\infty$. For fixed $h$, bounded indices would give only finitely many possible pairwise differences. This observation includes countable rank, where escape need not force large word length. By \eqref{accurate}, \eqref{tail} and \eqref{scales},
+\[
+                      P_\infty(H)=Q_j(H)+o(1).
+\]
+The same holds for the hull of any nonempty subset of the marks using the index of the original hull.
+
+We argue by induction on $q$, starting with the marginal identity for $q=1$. It suffices on a further subsequence of each subsequence to obtain factorization, or to split the marks into two fixed nonempty parts whose joint test factors up to $o(1)$ into their separate tests. In the latter case apply induction.
+
+If an edge has a label $s$ new at stage $j$, cut there. The joint law under $Q_j$ of the two states on this edge has marginals $\mu$. On $D_s\times D_{\inv s}$ it is the product of the two restricted measures divided by $d_s$, with remaining mass $1-d_s$ on the pinned graph. Its integrals of functions bounded by one differ from those for $\mu\otimes\mu$ by at most $4(1-d_s)$, by splitting the product measure over that rectangle and its complement. This tends to zero uniformly on new letters. Conditional integration on the two sides gives the required split, after passage to a subsequence with fixed division. Unmarked end stretches can be removed by stationarity.
+
+Assume now that all letters are old. Pass to a further subsequence on which $p_j l$ either tends to infinity or stays bounded. In the first case use $Q_j$. In the second case, if $j=h+1$ along a subsequence, we are in \eqref{first}. This can occur only for varying $h$. Otherwise $j\ge h+2$, so minimality gives $l>L_{j-1}$. Use $Q_{j-1}$ in place of $Q_j$, justified by Lemma~\ref{transition} for the hull and each subhull.
+
+In both cases still to handle, writing $i$ for the chosen index, we have $p_i l\to\infty$ by \eqref{scales}. A longest segment between consecutive special vertices has length at least $l/(2q-3)$. Apply Corollary~\ref{split} there and pass to a subsequence with a fixed division. This completes the induction. Finally, replacing sets by approximants from the dense family costs at most the sum of their symmetric difference measures on either side, uniformly in the words.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $n\ge2$, apart from Borel choice]
+Use Proposition~\ref{label} for $\alpha$, and start the construction at $T^{(h)}=\alpha$. Choose $h$ so that $\cS_h$ contains the letters of $F$ and
+\[
+                2\Big(\sum_{g\in F}|g|\Big)\sum_{i>h}p_i<\varepsilon .
+\]
+The simultaneous agreement follows from \eqref{close}, bi-invariance of $\du$ and a union bound. The limit is a completion and is mixing of all orders by Lemma~\ref{reduction}.
+\end{proof}
+
+\subsection{Averaging the new observations}\label{sec:average}
+
+Let $\tau$ be mixing. If $\mathcal K$ is a precompact family of mean-zero functions in $L^2(X)$, then
+\begin{equation}\label{weakavg}
+ \sup_{\norm u_2\le1}\frac1N\sum_{i=1}^N
+        \left|\left\langle u,f_i\circ\tau(g_i)\right\rangle\right|
+                      \longrightarrow0
+\end{equation}
+uniformly over $f_i\in\mathcal K$ and distinct $g_i\in G$. Indeed, choose signs removing the absolute values and apply Cauchy--Schwarz to the signed average. Its squared norm is at most the sum of the absolute pairwise inner products divided by $N^2$. Given $\epsilon>0$, mixing and a finite net give a finite set $E\subset G$ outside which the inner products have absolute value less than $\epsilon$, testing the differences $g_i g_j^{-1}$. Mixing for $L^2$ functions follows from \eqref{mix} by simple function approximation. At most $N|E|$ pairs remain, and all their inner products are bounded by the squared radius of the family.
+
+\begin{lemma}\label{trial}
+Suppose $\tau$ is mixing through order $r$. Fix a forest for $\tau$ as in Proposition~\ref{label}. On each edge of a finite hull use \eqref{kernel} for $\tau$ with the same probability $p$. For any pairwise escaping tuple of $q\le r$ vertices with fixed marks of absolute value at most one, the test tends to the product of the means provided $p\to0$ and $pl$ stays bounded.
+\end{lemma}
+
+\begin{proof}
+If $l$ stays bounded, with probability tending to one there are no trials, and \eqref{mix} applies directly. We can thus work on a subsequence with $l\to\infty$. The number of trials has bounded expectation. It is enough to condition on each fixed number $m$ of trials and prove the assertion in this case. Their positions are a uniform sample without replacement from the $l$ edges. Number the trials in random order and root the tree at a marked vertex.
+
+For each of the $2^m$ choices in \eqref{expand} the integrand separates into components. Use an independent variable $x$ of law $\mu$ in each component, writing the state at vertex $g$ as $\tau(g)x$. This gives the correct deterministic law on the component, by invariance of $\mu$. Besides the original observations there are now two kinds of factors:
+\begin{itemize}
+\item An uncut trial $g\to sg$ gives $\one_{P_s}(\tau(g)x)$.
+\item A cut there gives $\one_{D_s}(\tau(g)x)$ and $\one_{D_{\inv s}}(\tau(sg)y)$ in distinct components, and a coefficient $1/d_s$.
+\end{itemize}
+We claim that in the average over positions, each additional indicator can be replaced by its mean with error $o(1)$. We mean an error in the integrated test, with $m$ fixed. The dependence on positions of the split into components matters here.
+
+To replace one indicator, hold the other $m-1$ trial positions fixed. The remaining edge is uniform on $l-m+1$ choices. Divide the segments between special vertices at the fixed trials. Within each of the resulting $O_q(m+1)$ intervals the directed edge moves along a branchless path with no marks. Hence the grouping of \emph{all other fixed} observations into components is constant. For a cut the companion indicator is in a different component. All factors from the other components are bounded by one, and all coefficients together are bounded by $\kappa^{-m}$. In the component under consideration the error is therefore controlled by an absolute inner product
+\[
+                    |\langle u, f_s\circ\tau(g')\rangle|,
+\]
+where $u$ is a fixed product bounded by one throughout that interval, $g'$ runs through distinct parents or distinct children, and $f_s$ is one of the centered domain indicators. Indicators already replaced by their means can be kept outside the integrals as bounded scalars. The family of centered indicators is precompact since in infinite rank $\mu(P_s)\to0$. Equation~\eqref{weakavg} makes the sum of these errors $o(l)$ uniformly in the fixed positions. Explicitly, intervals shorter than any fixed threshold have bounded total length, and on all longer intervals we may use the same bound in \eqref{weakavg}. Dividing by $l-m+1$ proves the claim by successive replacement.
+
+The two weights for a trial have become $1-d_s$ and $d_s^2/d_s=d_s$. They sum to one. What remains for each choice of cuts is a product of ordinary $\tau$-moments of subsets of the original observations. All such products tend to the required answer by \eqref{mix}, uniformly since there are only finitely many subsets. Summing over the choices and then removing the truncation on $m$ proves the lemma.
+\end{proof}
+
+This argument uses only two-point mixing for the added observations. In particular the assertion for $r=2$ assumes no higher mixing property of the target.
+
+\section{Approximating all correlations at once}
+
+We recall how to obtain weak approximants with the required orbits. Weak convergence of actions means convergence in measure of the inverse images of each fixed measurable set, for each fixed group element. In the ergodic case needed here we give the short argument from the availability of an ergodic generator. This makes explicit that the approximating actions are free also in countable rank.
+
+\begin{lemma}\label{weakdense}
+Let $\alpha$ be free and ergodic, $n\ge2$, and let $\tau$ be mixing. There are free actions $\gamma_i$ orbit equivalent to $\alpha$ converging weakly to $\tau$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{main}, already proved without its Borel assertion, start with a free action having the same orbits as $\alpha$ and with ergodic first generator $S$. The transformation $\tau(a)$ is mixing since the powers of $a$ escape. Conjugate the whole starting action so its first generator is arbitrarily close to $\tau(a)$ in $\du$. Indeed both transformations have towers of any given height $N$ covering arbitrarily close to full measure. To see this, cut first-return columns of a small positive measure set into height-$N$ blocks, losing less than $N$ times the measure of the set. Match tower bases trimmed to equal measure, extend level by level and match the complements. The conjugated maps agree off the top and the complement of the target tower.
+
+For any other positive generator $s$ write $V_s$ for its current transformation. Postcompose $V_s$ by a bijection within the orbits of the new first generator to match the images under $V_s$ of a prescribed finite partition to their images under $\tau(s)$. This is possible atom by atom by ergodicity, using the matching observation of Lemma~\ref{blocks}. Contraction of the first-generator lines preserves the tree and the orbits, as in Section~\ref{sec:label}. Apply this construction with increasing finite sets of generators and partitions generating the measure algebra. Convergence on generators implies convergence on words by invariance and the triangle inequality for symmetric differences.
+\end{proof}
+
+\subsection{Transferring the forest}
+
+Let $\gamma_i\to\tau$ be as in Lemma~\ref{weakdense}. Since $G$ is torsion-free, mixing on an atomless space implies freeness: each nonidentity element acts by an ergodic transformation with a null set of fixed points. Choose a configuration as in Proposition~\ref{label} for $\tau$.
+
+There are configurations for $\gamma_i$ converging to this configuration in the metric of Section~\ref{sec:lines}, each satisfying Proposition~\ref{label}. Indeed, start with the same centers and pairs. Remove all centers involved in a violation of separation for $\gamma_i$. The loss tends to zero because only finitely many $J$-words of length at most two are involved, and the corresponding intersections for $\tau$ have measure zero. Keep the same positive domains outside $J$. Now perturb in the configuration space for $\gamma_i$ by less than $1/i$, using the density proved in Proposition~\ref{label}.
+
+For every signed $s$ the domains then converge in measure to the corresponding target domains. The convergence is uniform over $s$, since outside a fixed finite set the pinned domains are uniformly small, including for inverse letters. Thus the overlap lower bound can be chosen positive and common to all $i$. For fixed $k$ the pinned probability of each length-$k$ word converges, being the measure of a finite intersection of translates of converging domains. This also holds uniformly over such words: a word involving a letter outside a large finite alphabet has small pinned probability throughout. It follows that the suprema $\eta_k^{(i)}$ converge to the target supremum for fixed $k$. They admit a common upper bound tending to zero in $k$. Indeed, choose one large $k$ for the target and all sufficiently large $i$, then increase it for the finitely many other $i$, using monotonicity.
+
+Finally every fixed finite tree test with prescribed sampling probabilities converges to its value for the target kernels. The operators in \eqref{kernel} converge strongly on $L^2$ by weak convergence of actions, convergence of the domains and the common lower bound on their measures. One can first check this on bounded simple functions and then use contraction. Integrating from the leaves proves the assertion.
+
+\begin{proof}[Proof of Theorem~\ref{density} for $n\ge2$]
+For each $h$ take a sufficiently late $\gamma_{i(h)}$ and its forest as the starting action and forest at index $h$, with $i(h)\ge h$. Choose it so the first kernel tests $Q_{h+1}$ differ from the corresponding tests for $\tau$ and its forest by less than $1/h$ on all trees with at most $L_{h+1}$ edges, labels in $\cS_h$, and at most $h$ marks from the first $h$ members of the fixed dense family. There are only finitely many such tests. If $\alpha=\tau$, simply start every time with $\alpha$ and its fixed forest.
+
+Run Section~\ref{sec:transition} for each $h$. Each limit $\beta_h$ has the orbits of its starting action and is mixing of all orders. In \eqref{first}, Lemma~\ref{trial} for the target kernels and the choice of $i(h)$ give factorization for the first tests. Lemma~\ref{reduction} now gives factorization for $\beta_h$ along every sequence of pairwise escaping tuples of at most $r$ fixed observations, first in the dense family and then by approximation for arbitrary sets.
+
+By \eqref{close}, $\du(\beta_h(g),\gamma_{i(h)}(g))\to0$ for every fixed $g$, so $\beta_h\to\tau$ weakly. To see uniformity in \eqref{strong}, consider any sequence of tuples. Pass to a subsequence where every difference $g_i g_j^{-1}$ is either constant or escapes. The constant differences define clusters. Within a cluster write $g_i=c_i g_*$ for its representative $g_*$ and fixed $c_i$. In the test for $\beta_h$, replace $\one_{A_i}\circ\beta_h(c_i)$ by $\one_{A_i}\circ\tau(c_i)$. The total error tends to zero by weak convergence and measure preservation, uniformly in the representatives. Combine the factors within each cluster into a single fixed indicator. The representatives of different clusters are pairwise escaping, so both tests have the same limit, the product of the measures of these cluster events. For one cluster use just invariance. This subsequence argument proves \eqref{strong}, since a failure of uniformity would give a sequence whose errors are bounded below.
+\end{proof}
+
+\section{Borel choice}\label{sec:borel}
+
+We finish the Borel assertion in Theorem~\ref{main} for $n\ge2$. Use the standard Borel structure of the weak topology on actions. Fix $F,\varepsilon$ and the starting index from the proof. It suffices to explain two selections. We make both by countable searches.
+
+\subsection{The forest}
+
+Use one ambient configuration space, initially dropping the separation requirement on centers. Sets are points of the measure algebra. In this space the admissible configurations for an action form a closed set. They have a countable dense family depending Borelly on the action: approximate the seven-valued function by simple colorings from a fixed countable generating algebra and erase all centers in conflicts. For approximations to a separated coloring, the extra loss tends to zero by the finite-neighbor bound. Approximate the other domains by finitely supported lists from the algebra. All operations are Borel since the action of an automorphism on the measure algebra is continuous in the weak topology.
+
+The open conditions used in Proposition~\ref{label} have Borel tests for positive margins. For overlap and each fixed path length use the countable infimum and supremum, respectively, with the Lipschitz bounds in that proof. For ergodicity take a countable family of bounded simple functions and enumerate the finite rational approximants in \eqref{span}. Each strict error inequality has an explicit modulus in the configuration distance: a change of a domain by measure $t$ alters the corresponding difference by at most $2\norm h_\infty\sqrt t$ in $L^2$. In particular the conditions can be written as a sequence of dense open sets, each a countable union of strict inequalities admitting these bounds.
+
+Successively choose the first admissible center from the dense family and positive rational ball radius less than $2^{-j}$ such that the closed ball lies strictly inside the preceding open ball and satisfies one inequality for the $j$th condition with room for its modulus. For containment use distance of centers plus radius less than the old radius. Start with the entire space. The searches succeed by density and openness relative to the closed fiber. Their nested limit is Borel and gives the desired forest.
+
+\subsection{The slides}
+
+For each $D_{\inv s}$ there is a Borel enumeration of a uniformly dense family of its measure-preserving automorphisms in $\Pin$. Indeed, enumerate finite lists of partial pinned words with proposed source sets from the countable algebra. Restrict to the appropriate domain and range in $D_{\inv s}$ and greedily remove conflicts with already used sources and targets. Match the two remainders by the pinned-word enumeration in Lemma~\ref{blocks}, with no forbidden partners. These maps are Borel as functions of the data: inverse images of generating sets are countable unions of the corresponding restricted inverse images. Extend each map by the identity outside its domain.
+
+To see density, any desired automorphism splits into restrictions of pinned words by taking the first word realizing it at each point. Keep finitely many pieces covering all but a set of small measure. Approximate their sources in the measure algebra. The wrongly proposed sources have small total measure and so do their images. The greedy conflict removals can therefore destroy agreement on only a set of small measure. This gives approximation in $\du$.
+
+At every finite simulation search the resulting countable family of tuples of slides, using strict inequalities in \eqref{accurate} and \eqref{close}. Lemma~\ref{sim} with smaller tolerance gives slack, and the deterministic tests are continuous for uniform changes by the same estimate as in \eqref{tail}. The search is Borel. In detail, $\du(U,V)$ is the limit of the measures on which $Ux,Vx$ occupy different cells of refining separating partitions. The kernel tests are obtained by finitely many Borel operations on bounded functions in $L^2$, using \eqref{kernel} from the leaves up. Thus the limit of the chosen actions, taken in the weak topology generator by generator, is Borel.
+
+Finally, on the space of mixing actions a countable dense family of measurable sets suffices to test Tikhonov's topology by \cite[Lemma 1]{tik}. The corresponding suprema over $G$ are Borel, and the topology is second countable \cite[Theorem 1]{tik}. Hence the map is Borel also for this target topology. Since each output has exactly the original orbits, two inputs are orbit equivalent if and only if their outputs are.
+
+\section{Rank one}
+
+Let $G=\Z$. By Dye's theorem \cite{dye} all ergodic automorphisms of our space have isomorphic orbit relations. This already gives the orbit assertion. For the two kinds of approximation we give details of how to align the observations.
+
+\subsection{A process with occasional restarts}
+
+For $0<p<1$ take a two-sided independent sequence with entries $(e_i,x_i)$, where $e_i$ has Bernoulli law of parameter $p$ and $x_i$ independently has law $\mu$. Write $B$ for the shift advancing the origin by one. It is free and mixing of all orders, by independence on cylinders and approximation. Given a target automorphism $T$, define
+\[
+         Y_i=T^{i-j}x_j,\qquad j=\max\{k\le i:e_k=1\}.
+\]
+Almost surely $j$ exists. These observations are translates under $B$ of $Y_0$, and each has law $\mu$. Conditional on the restart times, each uninterrupted interval follows $T$ from an independent point.
+
+If $T$ is mixing through order $r$, the joint probabilities for $Y_i$ converge as $p\downarrow0$ to the corresponding $T$-probabilities uniformly over all choices of the $q\le r$ times, for each fixed finite list of sets. Indeed, along any sequence of time tuples pass to a subsequence on which every pairwise difference is constant or escapes. With probability tending to one no cluster of constant differences is split by a restart, since its diameter stays bounded. For each grouping of these clusters by uninterrupted intervals, the conditional probability factors over intervals. Within each interval the cluster probabilities factor up to $o(1)$ by mixing through order $r$. There are only finitely many groupings. The limiting product is also the limit for $T$.
+
+For the first assertion of Theorem~\ref{density}, transport the shift to $X$ by matching the atoms determined by $Y_0$ for the first $h$ sets of our dense family to their namesakes on $X$. The matching is possible by atomlessness and equality of their measures. Taking $p\downarrow0$ and using density proves the assertion.
+
+\subsection{Aligning towers within a fixed relation}
+
+For the additional assertion when $T=\alpha(1)$, and also for Theorem~\ref{main} with arbitrary ergodic $T$, we need the matching to respect orbits and agree with $T$ on most steps. Identify the shift space with $X$ using Dye's theorem, so that $B$ and $T$ have identical orbits. Keep the notation $Y_0$ for the resulting observable. Let $\mathcal A$ be any finite partition of $X$. Use the $\mathcal A$-names of $Y_i$ for $B$ and those of $T^i x$ for $T$. Their length-$N$ word distributions differ in total variation by at most $(N-1)p$, by conditioning on no restart in the last $N-1$ steps.
+
+For either transformation and any $\delta>0$, there is a height-$N$ tower such that the masses of its base pieces by length-$N$ name, multiplied by $N$, differ in sum of absolute errors by less than $\delta$ from the unconditional word distribution. To see this, first take a very tall tower of height $H$ with small uncovered measure as in Lemma~\ref{weakdense}. Split its base by the full height-$H$ name. Divide each part into $N$ pieces of equal measure and assign to them the offsets $0,\ldots,N-1$. On each piece start disjoint height-$N$ blocks at its offset and every $N$ levels thereafter while a block fits. The scaled base masses now count precisely the distribution of words starting on levels $0$ through $H-N$ of the tall tower. Only the complement and the last $N-1$ levels are lost.
+
+Match the two new bases within the common relation, name by name, trimming to the smaller mass in each name. Extend this matching up the columns, and match the complements in the same relation. The union of the matched columns has measure at least $1-2\delta-(N-1)p$, by the word estimates. The resulting automorphism $U$ takes points within their orbits. The transformation $UBU^{-1}$ agrees with $T$ on these columns off their tops, and the partition names at time zero agree there, including the tops. Thus the uniform distance is at most
+\[
+                         1/N+2\delta+(N-1)p .
+\]
+Let $N\to\infty$, $\delta\to0$ and $Np\to0$, with partitions containing the first $N$ sets of the dense family in their algebras. For every fixed finite list from that family the observation matching costs at most $q(2\delta+(N-1)p)$ in the joint tests, uniformly over all the times. This proves the simultaneous assertion in Theorem~\ref{density} when the target mixes through order $r$. For any ergodic target the uniform distance alone gives Theorem~\ref{main} by a union bound on the prescribed powers.
+
+
+
+\section*{Scope of verification}
+
+The accompanying Lean development treats the analytic estimates on arbitrary probability spaces. It represents a step by a measure-preserving measurable equivalence, a target set of positive measure and a sampling probability. A tested tree is built by joining two rooted trees by a path, with bounded real observations at the vertices. The list of kernels in Lean is in traversal order, so the first kernel acts last on the terminal observation.
+
+The code proves the edge expansion and reversal identities, the exact loss in \eqref{energy}, uniform forgetting and Corollary~\ref{split}. For the uniform limit it uses the following coarser bound in place of the rate in \eqref{bound}. With $E_i=\norm{f_i}_2^2$, $m=\lfloor l/k\rfloor$, $C_0=0$ and $C_{k+1}=5+2C_k$, it gives
+\[
+           mp\kappa(E_l-4\eta_k)\le C_k(E_0-E_l).
+\]
+For fixed $k$ and $pl\to\infty$ this gives $\limsup E_l\le4\eta_k$. The objects \texttt{Tree.isolated}, \texttt{Tree.telescope} and \texttt{Tree.new\_edge} verify the isolated replacements and the estimate for a new letter. The theorem \texttt{domain\_trial\_average} proves the form of \eqref{weakavg} used for the centered indicators with bounded background, from pair mixing and the small-domain tail.
+
+The selection of the forest, the measurable simulation, the combinatorial and probabilistic assembly of the estimates, the limit construction and the orbit-equivalence arguments are proved in the text. The two main theorems as a whole have not been formalized. Separate finite checks use rational arithmetic to test the identities, the branching computations and the two obstructions.
+
+\newpage
+\section*{Acknowledgment}
+
+The author set the research objective and requested formal verification. Astra, an OpenAI Codex assistant, identified Tucker-Drob's question in Wróbel's paper, developed the arguments, wrote the manuscript and prepared the formal and computational checks. The starting point for the construction was the use of slides along a fixed transformation in \cite{wrobel}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bowen}
+L. Bowen, \href{https://doi.org/10.4171/GGD/329}{Weak density of orbit equivalence classes of free group actions}, \emph{Groups Geom. Dyn.} \textbf{9} (2015), 811--830.
+\bibitem{dye}
+H. A. Dye, \href{https://doi.org/10.2307/2372852}{On groups of measure preserving transformations. I}, \emph{Amer. J. Math.} \textbf{81} (1959), 119--159.
+\bibitem{mt}
+B. D. Miller and A. Tserunyan, Edge sliding and ergodic hyperfinite decomposition, \href{https://arxiv.org/abs/1704.06019v2}{arXiv:1704.06019v2} (2018).
+\bibitem{tik}
+S. V. Tikhonov, Complete metric on mixing actions of general groups, \href{https://arxiv.org/abs/1207.5255}{arXiv:1207.5255} (2012).
+\bibitem{wrobel}
+K. Wróbel, Orbit equivalence and total weak mixing of free group actions, \href{https://arxiv.org/abs/2608.20165v2}{arXiv:2608.20165v2} (2026).
+\end{thebibliography}
+\end{document}

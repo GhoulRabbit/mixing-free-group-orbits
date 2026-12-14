@@ -1,0 +1,107 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+SlideAverage.lean  SHA-256 dd75a01ad6f9b8b67189453b81cef56511a3cba523350d5beb801d998100deec
+  Sliding.corr_cap [Classical.choice, Quot.sound, propext]
+  Sliding.sparse_gram [Classical.choice, Quot.sound, propext]
+  Sliding.UniformPairs.count [Classical.choice, Quot.sound, propext]
+  Sliding.uniform_trial_average [Classical.choice, Quot.sound, propext]
+SlideBasic.lean  SHA-256 a6a2efb88a2c4c403795b21868d5e036be416dc384481b5903e70a6e9b90f776
+  Sliding.basic_int [Classical.choice, Quot.sound, propext]
+  Sliding.Test.int [Classical.choice, Quot.sound, propext]
+  Sliding.Test.sq_int [Classical.choice, Quot.sound, propext]
+  Sliding.Test.shift_int [Classical.choice, Quot.sound, propext]
+  Sliding.error_nonneg [Classical.choice, Quot.sound, propext]
+  Sliding.error_mono [Classical.choice, Quot.sound, propext]
+  Sliding.energy_nonneg [Classical.choice, Quot.sound, propext]
+  Sliding.energy_le_one [Classical.choice, Quot.sound, propext]
+  Sliding.error_expand [Classical.choice, Quot.sound, propext]
+  Sliding.energy_le_error [Classical.choice, Quot.sound, propext]
+  Sliding.error_change [Classical.choice, Quot.sound, propext]
+  Sliding.error_compare [Classical.choice, Quot.sound, propext]
+  Sliding.err_cap [Classical.choice, Quot.sound, propext]
+SlideBlock.lean  SHA-256 1c4483cac0b359d9318ca5b2835a9f71c4e3d7fe2306171fc254d51fce568827
+  Sliding.cost_nonneg [Classical.choice, Quot.sound, propext]
+  Sliding.centers [Classical.choice, Quot.sound, propext]
+  Sliding.shift_step [Classical.choice, Quot.sound, propext]
+  Sliding.exposed_bound [Classical.choice, Quot.sound, propext]
+  Sliding.block_bound [Classical.choice, Quot.sound, propext]
+SlideCovariance.lean  SHA-256 dbb1b6896cbfa9cd0646b1d9e768f4adac63ee2f61c04b82a69bffb3952f0706
+  Sliding.Test.prod_int [Classical.choice, Quot.sound, propext]
+  Sliding.Test.mean_cap [Classical.choice, Quot.sound, propext]
+  Sliding.centered_mean [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.affine [Classical.choice, Quot.sound, propext]
+  Sliding.run_affine [Classical.choice, Quot.sound, propext]
+  Sliding.correlation_identity [Classical.choice, Quot.sound, propext]
+  Sliding.scaled_corr [Classical.choice, Quot.sound, propext]
+  Sliding.correlation_small [Classical.choice, Quot.sound, propext]
+  Sliding.uniform_decoupling [Classical.choice, Quot.sound, propext]
+SlideDomains.lean  SHA-256 c45350212fb0a9c5cd97fd0b7dc6892829619e9a8e4b9514bf1d8692adcb2bd0
+  Sliding.Event.freq [Classical.choice, Quot.sound, propext]
+  Sliding.Event.joint [Classical.choice, Quot.sound, propext]
+  Sliding.Event.cov [Classical.choice, Quot.sound, propext]
+  Sliding.Event.cov_bound [Classical.choice, Quot.sound, propext]
+  Sliding.uniform_event_pairs [Classical.choice, Quot.sound, propext]
+  Sliding.domain_trial_average [Classical.choice, Quot.sound, propext]
+SlideGram.lean  SHA-256 2e0b61960bd427ac6f12b4131d9622138e22e9587ea41fbbc3b4d1de80831da4
+  Sliding.oriented [Classical.choice, Quot.sound, propext]
+  Sliding.pair_oriented [Classical.choice, Quot.sound, propext]
+  Sliding.signed_gram [Classical.choice, Quot.sound, propext]
+  Sliding.absolute_gram [Classical.choice, Quot.sound, propext]
+SlideKernel.lean  SHA-256 9db6b499fed7c2bd3502edeb2c5074e029fa97c7f94323cd776fedcb229eb9d6
+  Sliding.Letter.ma [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.mass [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.area [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.cap [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.active [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.pinned [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.on_A [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.on_pins [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.preserve_A [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.preserve [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.loss_nn [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.contracted [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.deviation [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.exact_drop [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.drop [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.decreasing [Classical.choice, Quot.sound, propext]
+SlideMain.lean  SHA-256 05c1799b3f34af3068705c1fe5dfc424d47dfa9c653abdf30e3918e0d3f32520
+  Sliding.Test.domain_bound [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.center_error [Classical.choice, Quot.sound, propext]
+  Sliding.Tree.new_edge [Classical.choice, Quot.sound, propext]
+  Sliding.Tree.telescope [Classical.choice, Quot.sound, propext]
+SlidePath.lean  SHA-256 537f8651f9c7ebef4535b953d1e8feb743ddb1bc88ba3f2104cd79946d6d3fda
+  Sliding.overlap_sub [Classical.choice, Quot.sound, propext]
+  Sliding.measurable_exposed [Classical.choice, Quot.sound, propext]
+  Sliding.run_append [Classical.choice, Quot.sound, propext]
+  Sliding.run_preserves [Classical.choice, Quot.sound, propext]
+  Sliding.run_decreases [Classical.choice, Quot.sound, propext]
+  Sliding.budget_nn [Classical.choice, Quot.sound, propext]
+  Sliding.budget_drop [Classical.choice, Quot.sound, propext]
+  Sliding.exposed_step [Classical.choice, Quot.sound, propext]
+  Sliding.full_error [Classical.choice, Quot.sound, propext]
+  Sliding.mass_bound [Classical.choice, Quot.sound, propext]
+SlideReversal.lean  SHA-256 a8918568d2468947d259e74831769a84e152fa2622bd1607f5da410575b51449
+  Sliding.Letter.reverse_A [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.transport_int [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.edge_expansion [Classical.choice, Quot.sound, propext]
+  Sliding.Letter.reverse_edge [Classical.choice, Quot.sound, propext]
+  Sliding.reverse_path [Classical.choice, Quot.sound, propext]
+SlideTree.lean  SHA-256 65e553cf6077a9bd642dc962142f1470d5b645123c9ab7a0493ec1c32d0a5e69
+  Sliding.Tree.value_cap [Classical.choice, Quot.sound, propext]
+  Sliding.Tree.path_formula [Classical.choice, Quot.sound, propext]
+  Sliding.Tree.reroot [Classical.choice, Quot.sound, propext]
+  Sliding.Tree.trial_expansion [Classical.choice, Quot.sound, propext]
+  Sliding.Tree.pass_first [Classical.choice, Quot.sound, propext]
+  Sliding.Tree.split [Classical.choice, Quot.sound, propext]
+  Sliding.Tree.isolated [Classical.choice, Quot.sound, propext]
+SlideUniform.lean  SHA-256 c172e10eb05a51b2669d1274b0e837e3aab07a94107051c4beaf4b49fd4462bc
+  Sliding.Controls.tail [Classical.choice, Quot.sound, propext]
+  Sliding.blocks [Classical.choice, Quot.sound, propext]
+  Sliding.long_enough [Classical.choice, Quot.sound, propext]
+  Sliding.uniform_forgetting [Classical.choice, Quot.sound, propext]
+
+12 local modules passed.
+Exit status 0.
