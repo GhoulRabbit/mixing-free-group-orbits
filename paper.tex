@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -35,11 +31,18 @@
 \newcommand{\tr}{\mathcal T}
 \newcommand{\Delt}{\mathbin{\triangle}}
 \hypersetup{pdftitle={Mixing of all orders within the orbits of a free group action},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Mixing of all orders within the orbits\\of a free group action\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 1.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Mixing of all orders\\ within the orbits of a free group action\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 13 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 Every free ergodic probability-preserving action of a free group admits a free action with exactly the same orbits which is mixing of all orders. This answers a question of Tucker-Drob. The new action can agree with the given one on any finite set of words outside a set of arbitrarily small measure. We also prove that every such orbit equivalence class is dense in the space of mixing actions for uniform convergence of correlations over the whole group. Our construction fixes an ergodic subforest of the original orbit trees. We choose it so that a prescribed long path is unlikely to stay in the forest. Permuting the ends of the other edges simulates independent sampling on finite trees. An estimate comparing two successive sampling rates transfers the resulting independence to a single action.
@@ -144,8 +147,8 @@ Averaging over these pieces defines an orthogonal projection $A_N$. Indeed, the 
 Fix a bounded function $h$, a positive generator with transformation $V$, and $0<p<1$. We claim that
 \[
  P(h-h\circ V^{-1})
- \quad\text{is approximated arbitrarily well by}\quad
- p^{-1}P\big(h\one_C-(h\one_C)\circ V^{-1}\big),\qquad \mu(C)<2p .
+ \enspace\text{is approximated arbitrarily well by}\enspace
+ p^{-1}P\big(h\one_C-(h\one_C)\circ V^{-1}\big),\quad \mu(C)<2p .
 \]
 Choose each cell of a refining, point-separating finite partition independently with probability $p$, let $C_m$ be their union at refinement $m$, and put $u_m=(\one_{C_m}-p)h$. For $W$ the identity or $V^{-1}$,
 \[
