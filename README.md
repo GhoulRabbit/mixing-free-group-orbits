@@ -32,7 +32,7 @@ Run `python verify.py` with Python 3.10 or later with its standard library. [Ver
 
 Astra, an OpenAI Codex assistant, identified the question, developed the arguments, drafted the paper, implemented the partial formalization and ran the formal and finite checks. This is a research preprint.
 
-PDF SHA-256 `a60c6b1565da9b4c38e283bd51d6e025a9e954669eff7495dbd59dcfc0751ff9`.
+PDF SHA-256 `ed479e01973d18d8253afcd984824903e16d150cf52dac0aa0f83984ff6568d6`.
 
 ## Citation
 

@@ -47,7 +47,7 @@
 \noindent\textbf{Abstract.}
 Every free ergodic probability-preserving action of a free group admits a free action with exactly the same orbits which is mixing of all orders. This answers a question of Tucker-Drob. The new action can agree with the given one on any finite set of words outside a set of arbitrarily small measure. We also prove that every such orbit equivalence class is dense in the space of mixing actions for uniform convergence of correlations over the whole group. Our construction fixes an ergodic subforest of the original orbit trees. We choose it so that a prescribed long path is unlikely to stay in the forest. Permuting the ends of the other edges simulates independent sampling on finite trees. An estimate comparing two successive sampling rates transfers the resulting independence to a single action.
 
-\section{Keeping the orbits}
+\section{Mixing actions with prescribed orbits}
 
 Suppose that two transformations generate a free ergodic action. We would like to change very few edges of the orbit trees and make distant observations asymptotically independent. Even if we can arrange this along the powers of each transformation, what happens along paths that alternate the two directions? It will matter which edges of the trees we decide to keep.
 
@@ -96,7 +96,7 @@ $\du(\beta_h(g),\alpha(g))\to0$ for each $g\in G$.
 
 In particular every free ergodic orbit equivalence class meets the space of mixing actions in a dense set for Tikhonov's topology. For $n\ge2$, the Borel assertion of Theorem~\ref{main} also gives a reduction of orbit equivalence on free ergodic actions to orbit equivalence on actions mixing of all orders. The reduction leaves the equivalence relation on $X$ itself unchanged.
 
-\subsection{Why let the fixed edges branch?}
+\subsection{Branching of the fixed edges}
 
 Wróbel keeps the lines of one mixing generator and slides the other edges along them. For our purpose, keeping every edge of a generator $a$ would leave all the words $a^k$ untouched. Even a line that uses both positive labels $a,b$ can obstruct mixing.
 
@@ -104,7 +104,7 @@ Indeed, suppose every vertex has one positive line edge going out and one coming
 
 We instead leave a branching forest in place. At rare, well-separated vertices we free two incident edges, in every possible pair of directions. Any two moves are then simultaneously available for sliding on a set of positive measure. This overlap is what makes a product of local averages forget its input. We arrange also that a prescribed reduced path of length $k$ stays entirely in the forest with probability tending to zero uniformly over the path. The forest itself generates an ergodic relation.
 
-\subsection{How the construction works}
+\subsection{Outline of the construction}
 
 On a finite tree, replace some of the moves outside the forest by independent samples. The overlap and path estimates give a quantitative loss of dependence for this Markov process. We then simulate the process on finitely many trees at once by a single choice of measure-preserving permutations inside the forest components. In particular, two branches using the same generator must be allowed to sample independently.
 
@@ -112,7 +112,7 @@ Finally we pass to a limit. A change on a set of measure $p$ is cheap on paths o
 
 We first prove the results for $n\ge2$. The last proof treats rank one.
 
-\section{Choosing which edges to keep}\label{sec:lines}
+\section{Selection of the fixed edges}\label{sec:lines}
 
 Let $\cS$ be the signed generators, with $\inv s=s^{-1}$, and write $T_s=\alpha(s)$. On each orbit join $x$ to $T_s x$ with the label $s$ from $x$ and $\inv s$ in the opposite direction. The result is a tree. We always work on invariant conull sets where the stated properties of the orbits hold. A subforest is specified by measurable sets $P_s$ of vertices at which we keep, or \emph{pin}, the move $s$, with $T_s P_s=P_{\inv s}$. Put
 \[
@@ -327,7 +327,7 @@ For a random root and the fresh choices, all queried indices for the same letter
 It follows that the expectation over tables of the integrated deterministic test tends to its fresh-choice value, and its second moment tends to the square of that value. The same argument with one edge and the indicator that a permutation was requested on an unpinned step gives concentration of the measure of these requests at $p_s d_s$. The actual distance is bounded by this measure, and is the same for the inverse. Choose the blocks first to approximate all the desired kernel tests within $\tau/2$, then the refinement so that some table satisfies all remaining bounds simultaneously.
 \end{proof}
 
-\section{Passing from one scale to the next}\label{sec:transition}
+\section{Transition between successive scales}\label{sec:transition}
 
 Choose finite symmetric alphabets $\cS_j$, $j\ge1$, increasing to $\cS$ and containing $J$. They can all coincide in finite rank. Set
 \[
@@ -473,7 +473,7 @@ The two weights for a trial have become $1-d_s$ and $d_s^2/d_s=d_s$. They sum to
 
 This argument uses only two-point mixing for the added observations. In particular the assertion for $r=2$ assumes no higher mixing property of the target.
 
-\section{Approximating all correlations at once}
+\section{Simultaneous approximation of correlations}
 
 We recall how to obtain weak approximants with the required orbits. Weak convergence of actions means convergence in measure of the inverse images of each fixed measurable set, for each fixed group element. In the ergodic case needed here we give the short argument from the availability of an ergodic generator. This makes explicit that the approximating actions are free also in countable rank.
 
@@ -571,8 +571,7 @@ The selection of the forest, the measurable simulation, the combinatorial and pr
 
 \newpage
 \section*{Acknowledgment}
-
-The author set the research objective and requested formal verification. Astra, an OpenAI Codex assistant, identified Tucker-Drob's question in Wróbel's paper, developed the arguments, wrote the manuscript and prepared the formal and computational checks. The starting point for the construction was the use of slides along a fixed transformation in \cite{wrobel}.
+I set the research objective and requested formal verification. Astra, an AI assistant from OpenAI, identified Tucker-Drob's question in Wróbel's paper, developed the arguments, wrote the manuscript and prepared the formal and computational checks. The starting point for the construction was the use of slides along a fixed transformation in \cite{wrobel}.
 
 \begin{thebibliography}{9}
 \raggedright
