@@ -37,6 +37,7 @@
 \widowpenalty=6500
 \clubpenalty=6500
 \AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\hyphenation{OpenAI Astra}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Mixing of all orders\\ within the orbits of a free group action\par}
@@ -311,7 +312,7 @@ First, each time we cross an unpinned edge, draw a new permutation by this rule.
 The negative transition on $D_{\inv s}$ sends $f$ to $(1-p_s) f\circ L_s^{-1}+p_s Q(f\circ L_s^{-1})$. On the pinned sets both transitions are unchanged. These operators are adjoints and preserve the marginal law $\mu$. They converge strongly in $L^2$ to \eqref{kernel} in the two respective directions. This follows from Lemma~\ref{blocks} and change of variables by $L_s$. Thus the fresh-choice test values converge to the required ones. To see this for a tree, integrate from the leaves. Each step applies a contraction and multiplies bounded functions, and products of convergent $L^2$ sequences bounded by one converge in $L^2$.
 
 \smallskip
-\noindent\emph{Why there is no repeated query.}
+\noindent\emph{Uniqueness of each query.}
 Fix the block partitions. A query specifies a positive letter and a block in its target domain. Explore a tree from the root, one edge at a time, always adding a new vertex. Up to a hypothetical first repetition, every finite list of answers extends to a choice of permutations on all blocks, by using the identity elsewhere. We may reason pointwise on each good orbit. For any such choice our tree so far embeds in the completed orbit tree, since outgoing labels are distinct and the latter tree is free. Each visited forest component meets the explored tree in a connected subtree, by uniqueness of paths in a tree.
 
 A positive unpinned step must enter an unvisited component. Indeed any extension of the old answers embeds the enlarged tree and this step goes to a different component. The visited components and the already used edges between them form a subtree of the contracted tree. Reentering one of these components would violate the tree property or repeat the very same edge, forbidden by distinct labels. The queried block lies in the new component, and so is fresh.

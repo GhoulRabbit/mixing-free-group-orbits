@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 13 December 2026 · Version
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/mixing-free-group-orbits/) · [TeX source](paper.tex)
 
-## Can a free ergodic action of a free group be made mixing without changing its orbits?
+## Mixing actions with prescribed free group orbits
+
+Can a free ergodic action of a free group be made mixing without changing its orbits?
 
 Yes. Theorem 1.1 answers Robin Tucker-Drob’s question, recorded as Question 1.2 by Konrad Wróbel. The new action is free and mixing of all orders. It agrees with the original action on any prescribed finite set of words outside a set of arbitrarily small measure. The rank may be finite or countably infinite.
 
@@ -12,7 +14,9 @@ Every free ergodic orbit equivalence class is dense in the space of mixing actio
 
 For rank at least two the first construction is Borel in the input action. It gives a Borel reduction of orbit equivalence on free ergodic actions to orbit equivalence on actions mixing of all orders.
 
-## 自由群的自由遍历保概率作用能在保持轨道不变的条件下改成混合作用吗？
+## 保持轨道的自由群混合作用
+
+自由群的自由遍历保概率作用能在保持轨道不变的条件下改成混合作用吗？
 
 可以。定理 1.1 回答 Wróbel 论文中 Tucker-Drob 的第 1.2 问，并把结论加强到任意有限阶混合。预先指定有限多个群元素，还能让它们在任意接近全测度的集合上保持原来的作用。定理 1.3 允许另选一个混合作用作为目标，在指定的轨道等价类里对所有群元素同时逼近相关函数。另证秩至少为二时可作 Borel 选择。
 
@@ -30,9 +34,9 @@ Lean 4.19.0 verifies the kernel identities, uniform loss of dependence, splittin
 
 Run `python verify.py` with Python 3.10 or later with its standard library. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
 
-Astra, an OpenAI Codex assistant, identified the question, developed the arguments, drafted the paper, implemented the partial formalization and ran the formal and finite checks. This is a research preprint.
+Astra, an AI assistant from OpenAI, identified the question, developed the arguments, drafted the paper, implemented the partial formalization and ran the formal and finite checks. This is a research preprint.
 
-PDF SHA-256 `ed479e01973d18d8253afcd984824903e16d150cf52dac0aa0f83984ff6568d6`.
+PDF SHA-256 `1b21d32344e3e2bd9e4754e3d2a68f697fb66b3fe4556f919e4f1298a1e1b6df`.
 
 ## Citation
 
